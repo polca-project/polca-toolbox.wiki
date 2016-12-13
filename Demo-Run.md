@@ -30,3 +30,5 @@ This step describes how you can generate code for CPUs, GPUs or FPGAs using the 
 [[Step 5: Measuring Performance and Improving the Results|Demo_Step5]]
 
 Testing the resulting code is easy with these POLCA steps.
+
+![Lifecycle of the demo](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/POLCA_Demorun.png)
