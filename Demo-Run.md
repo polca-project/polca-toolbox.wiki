@@ -16,9 +16,3 @@ In the following we will demonstrate how POLCA supports development and compilat
 [[Step 4: Code Adaptation According to the Transformation Rules|Demo_Step4]]
 
 [[Step 5: Measuring Performance and Improving the Results|Demo_Step5]]
-
-## Step 4: Code Adaptation According to the Transformation Rules
-
-### CPUs and GPUs
-
-#### OpenMP
