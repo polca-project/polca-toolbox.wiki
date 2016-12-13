@@ -1,9 +1,11 @@
 # Programming, Compiling and Deploying nBody Code with the POLCA toolbox
 
+![POLCA lifecycle](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/POLCA_Lifecycle.png)
+
 The POLCA tool box offers the full support to compile (annotated) C code to different target platforms, ranging from CPUs to FPGAs. With its annotation model, legacy code can be easily extended and readied for POLCA so that existing code becomes more portable and easier to maintain.
 
 Since POLCA generates enriched source code, standard compilers can be used for the final conversion step. At the time of writing this, POCLA can generate OpenMP, OpenCL, MaxJ, FlexaWare and VHDL code.
-In the following we will demonstrate how POLCA supports development and compilation of a simple b-Body code:
+In the following we will demonstrate how POLCA supports development and compilation of a simple n-Body code:
 
 [[Step 0: Preparing the Demo|Demo_Step0]]
 
