@@ -4,7 +4,7 @@ Transformation rules that can be applied on the mathematics (and hence on the da
 
 ## CPUs and GPUs
 
-The most common types of processors nowadays are definitely CPUs and GPUs: almost all PCs nowadays make use of both processor types and almost all large scale HPC clusters sport a heterogeneous setup of multiple nodes of both types. What is essential for programming either is the ability to parallelise the code over multiple cores and even processors (cf. network model above). POLCA’s C-Source-2-Source compiler <downloadlink> can identify the best algorithmic structures for different CPU and GPU using either of the following destination languages:
+The most common types of processors nowadays are definitely CPUs and GPUs: almost all PCs nowadays make use of both processor types and almost all large scale HPC clusters sport a heterogeneous setup of multiple nodes of both types. What is essential for programming either is the ability to parallelise the code over multiple cores and even processors (cf. network model above). POLCA’s [C-Source2Source](https://github.com/polca-project/polca-toolbox/tree/master/C_source2source) compiler can identify the best algorithmic structures for different CPU and GPU using either of the following destination languages:
 
 ### OpenMP
 
@@ -16,7 +16,7 @@ The most common types of processors nowadays are definitely CPUs and GPUs: almos
 
 ## FPGAs
 
-With CλaSH < downloadlink>, the POLCA toolbox provides a compiler that can convert POLCA annotated code into VHDL, as needed by most standard FPGAs. The following describes how CλaSH together with the parser < downloadlink> can be used to generate VHDL from the nBody code above.
+With [CλaSH](https://github.com/clash-lang/clash-compiler), the POLCA toolbox provides a compiler that can convert POLCA annotated code into VHDL, as needed by most standard FPGAs. The following describes how [CλaSH](https://github.com/clash-lang/clash-compiler) together with the [H2H2C](https://github.com/jankuper/Polca_H2H2C) transformer can be used to generate VHDL from the nBody code above.
 
     <walkthrough through clash for the nbody application>
 
@@ -24,12 +24,12 @@ Notably, POLCA cannot only generate VHDL code for FPGAs, but also address genera
 
 ### MAXELER Technologies Systems
 
-MAXELER Technologies’ hardware is programmed using the MaxJ coding language. Using the MaxCompiler <productlink >, this code can be converted into a CPU control code and the necessary binary code for the FPGAs. POLCA’s source-to-source transformation tool (see above), 
+MAXELER Technologies’ hardware is programmed using the MaxJ coding language. Using the [MaxCompiler](https://github.com/polca-project/polca-toolbox/tree/master/MaxCompiler), this code can be converted into a CPU control code and the necessary binary code for the FPGAs. POLCA’s source-to-source transformation tool (see above), 
 
      <walkthrough for CS2S for MaxJ>
 
 ### POROTO
 
-Similar to MAXELER’s MaxJ, with POROTO < downloadlink> POLCA has advanced a tool to generate ROCCC compliant code. POROTO and ROCCC are specifically used for <describe a typical use case>. 
+Similar to MAXELER’s MaxJ, with [POROTO](https://github.com/cetic/poroto) POLCA has advanced a tool to generate ROCCC compliant code. POROTO and ROCCC are specifically used for <describe a typical use case>. 
 
     <walkthrough for steps to generate ROCCC>
