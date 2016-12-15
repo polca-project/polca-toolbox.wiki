@@ -1,0 +1,35 @@
+# Code Adaptation With POLCA
+
+Transformation rules that can be applied on the mathematics (and hence on the dataflow graph) can be applied to the accordingly annotated code, too. By performing the equivalent adaptation steps on the C level, the code can be adapted to remove different bottlenecks, change the overall data flow behavior etc., for example in order to meet the specific layout and capabilities of a given target platform. 
+
+## CPUs and GPUs
+
+The most common types of processors nowadays are definitely CPUs and GPUs: almost all PCs nowadays make use of both processor types and almost all large scale HPC clusters sport a heterogeneous setup of multiple nodes of both types. What is essential for programming either is the ability to parallelise the code over multiple cores and even processors (cf. network model above). POLCA’s C-Source-2-Source compiler <downloadlink> can identify the best algorithmic structures for different CPU and GPU using either of the following destination languages:
+
+### OpenMP
+
+    <walkthrough for generating OpenMP>
+
+### OpenCL
+
+    <walkthrough for generating OpenCL>
+
+## FPGAs
+
+With CλaSH < downloadlink>, the POLCA toolbox provides a compiler that can convert POLCA annotated code into VHDL, as needed by most standard FPGAs. The following describes how CλaSH together with the parser < downloadlink> can be used to generate VHDL from the nBody code above.
+
+    <walkthrough through clash for the nbody application>
+
+Notably, POLCA cannot only generate VHDL code for FPGAs, but also address generate code for the MAXELER Systems (MaxJ language) and for POROTO
+
+### MAXELER Technologies Systems
+
+MAXELER Technologies’ hardware is programmed using the MaxJ coding language. Using the MaxCompiler <productlink >, this code can be converted into a CPU control code and the necessary binary code for the FPGAs. POLCA’s source-to-source transformation tool (see above), 
+
+     <walkthrough for CS2S for MaxJ>
+
+### POROTO
+
+Similar to MAXELER’s MaxJ, with POROTO < downloadlink> POLCA has advanced a tool to generate ROCCC compliant code. POROTO and ROCCC are specifically used for <describe a typical use case>. 
+
+    <walkthrough for steps to generate ROCCC>
