@@ -8,11 +8,13 @@ The most common types of processors nowadays are definitely CPUs and GPUs: almos
 
 ### OpenMP
 
-    <walkthrough for generating OpenMP>
+    $ cd C_source2source
+    $ ./run_demo_opencl.sh
 
 ### OpenCL
 
-    <walkthrough for generating OpenCL>
+    $ cd C_source2source
+    $ ./run_demo_omp.sh
 
 ## FPGAs
 
@@ -26,7 +28,8 @@ Notably, POLCA cannot only generate VHDL code for FPGAs, but also address genera
 
 MAXELER Technologies’ hardware is programmed using the MaxJ coding language. Using the [MaxCompiler](https://github.com/polca-project/polca-toolbox/tree/master/MaxCompiler), this code can be converted into a CPU control code and the necessary binary code for the FPGAs. POLCA’s source-to-source transformation tool (see above), 
 
-     <walkthrough for CS2S for MaxJ>
+    $ cd C_source2source
+    $ ./run_demo_maxj.sh
 
 ### POROTO
 
