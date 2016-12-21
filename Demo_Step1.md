@@ -2,6 +2,10 @@
 
 [POGADE](https://github.com/polca-project/polca-toolbox/tree/master/POGADE) allows developers to easily annotate code to become POLCA compliant.
 
+
+![POGADE newproyect](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/pogade01.png)
+
+
     TODO
 
 The [POGADE](https://github.com/polca-project/polca-toolbox/tree/master/POGADE) tool makes use of the [C-Source2Source](https://github.com/polca-project/polca-toolbox/tree/master/C_source2source) transformer to suggest applicable transformations and thus to allow the developer to steer the transformation process. As will be demonstrated later, the [C-Source2Source](https://github.com/polca-project/polca-toolbox/tree/master/C_source2source) transformer can thereby exploit machine learning to make platform-specific suggestions.
