@@ -28,23 +28,16 @@ The _Graph_ button will visualize the structure of the information.  The differe
 
 ![POGADE newproyect](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/pogade03.png)
 
-The _Scopes Tree_ button will show the tree of annotations and annotated function calls, showing the static analysis values of the ASMc SmartDriver component together with its dependencies on the code variables. This analysis gives us the algorithmic complexity and the variables on which it depends:
+The _Scopes Tree_ button will show the tree of annotations and annotated function calls, showing the static analysis values of the [ASMCount](https://github.com/polca-project/polca-toolbox/tree/master/SmartDriver/ASMCount) SmartDriver component together with its dependencies on the code variables. This analysis gives us the algorithmic complexity and the variables on which it depends:
 
-![POGADE newproyect](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/pogade06.png)
+![POGADE newproyect](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/pogade06b.png)
 
-
-    CONTINUE
+The _Transformation_ button will open the window that lists the different transformations that are possible to be applied by the [C-Source2Source](https://github.com/polca-project/polca-toolbox/tree/master/C_source2source) tool at the current moment. Clicking on each will visualize the code before and after the transformation.  The transformations can be applied directly from this window:
 
 ![POGADE newproyect](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/pogade05.png)
 
 
-
-
-
-
-    TODO
-
-The [POGADE](https://github.com/polca-project/polca-toolbox/tree/master/POGADE) tool makes use of the [C-Source2Source](https://github.com/polca-project/polca-toolbox/tree/master/C_source2source) transformer to suggest applicable transformations and thus to allow the developer to steer the transformation process. As will be demonstrated later, the [C-Source2Source](https://github.com/polca-project/polca-toolbox/tree/master/C_source2source) transformer can thereby exploit machine learning to make platform-specific suggestions.
+As stated before, the [POGADE](https://github.com/polca-project/polca-toolbox/tree/master/POGADE) tool makes use of the [C-Source2Source](https://github.com/polca-project/polca-toolbox/tree/master/C_source2source) transformer to suggest applicable transformations and thus to allow the developer to steer the transformation process. As will be demonstrated later, the [C-Source2Source](https://github.com/polca-project/polca-toolbox/tree/master/C_source2source) transformer can thereby exploit machine learning to make platform-specific suggestions.
 
     describe here how to select transformations
 
