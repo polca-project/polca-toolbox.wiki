@@ -1,9 +1,31 @@
 # Annotating the Code
 
-[POGADE](https://github.com/polca-project/polca-toolbox/tree/master/POGADE) allows developers to easily annotate code to become POLCA compliant.
+[POGADE](https://github.com/polca-project/polca-toolbox/tree/master/POGADE) allows developers to easily annotate code to become POLCA compliant.  After installing POGADE it has to be setup to find other POLCA tools if these are not in the path of the system.  This can be done in the menu _View -> Settings_.
+
+To start working with POGADE create a new project (or load a previous one).  A POGADE project is basically a folder that contains copies of the different version of the source code file as well as metadata files.  The "file" menu has actions to easily export and import projects between different computers and create new projects:
+
+![POGADE filemenu](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/pogade01.png)
+
+Creating a new POGADE project:
+
+![POGADE newproyect](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/pogade02.png)
+
+The next step is to use the "Project Viewer" to add or create source files.  The left button creates a new blank source file, the middle one adds an existing source file and the left one is used to delete project files (this does not delete the original ones that are stored outside the POLCA project directory). The next picture shows a project with a single C file code:
+
+![POGADE newproyect](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/pogade08.png)
 
 
-![POGADE newproyect](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/pogade01.png)
+
+
+![POGADE newproyect](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/pogade03.png)
+
+![POGADE newproyect](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/pogade04.png)
+
+![POGADE newproyect](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/pogade05.png)
+
+![POGADE newproyect](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/pogade06.png)
+
+![POGADE newproyect](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/pogade07.png)
 
 
     TODO
