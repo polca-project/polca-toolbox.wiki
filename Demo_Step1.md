@@ -12,20 +12,34 @@ Creating a new POGADE project:
 
 The next step is to use the "Project Viewer" to add or create source files.  The left button creates a new blank source file, the middle one adds an existing source file and the left one is used to delete project files (this does not delete the original ones that are stored outside the POLCA project directory). The next picture shows a project with a single C file code:
 
-![POGADE newproyect](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/pogade08.png)
+![POGADE filesinproject](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/pogade08.png)
 
+A _double click_ on the source code file will open it in the POGADE _Source Code Editor_.
 
+![POGADE editor](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/pogade07.png)
 
+The _Versioning_ box can be used to create new revisions of the same file, that will be added to the combo box.  The changes on the editor will only affect the revision currently selected.
 
-![POGADE newproyect](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/pogade03.png)
+Once the code has been annotated with POLCA directives click on the _Process_ button, which will call different POLCA tools and enable the visualization and code transformation features. For example the pragmas and their scopes are visualized and the possible transformation marked with a red arrow:
 
 ![POGADE newproyect](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/pogade04.png)
 
-![POGADE newproyect](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/pogade05.png)
+The _Graph_ button will visualize the structure of the information.  The different nodes can be expanded by double clicking on them:
+
+![POGADE newproyect](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/pogade03.png)
+
+The _Scopes Tree_ button will show the tree of annotations and annotated function calls, showing the static analysis values of the ASMc SmartDriver component together with its dependencies on the code variables. This analysis gives us the algorithmic complexity and the variables on which it depends:
 
 ![POGADE newproyect](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/pogade06.png)
 
-![POGADE newproyect](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/pogade07.png)
+
+    CONTINUE
+
+![POGADE newproyect](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/pogade05.png)
+
+
+
+
 
 
     TODO
