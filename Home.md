@@ -2,13 +2,15 @@ Welcome to the polca-toolbox wiki!
 
 # POLCA Overview
 
-## h2. Programming model insights
+tbc
 
-## tools
+## Programming model insights
+
+## POLCA tool box
 
 The set of tools provided by POLCA consists of the following components.
 
-![POLCA tools diagram](./__misc__/img/POLCA tools diagram.png "Anatomy of the POLCA tool set")
+![POLCA tools diagram](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/POLCA%20tools%20diagram.png "Anatomy of the POLCA tool set")
 
 ### C source to source transformation tool
 
