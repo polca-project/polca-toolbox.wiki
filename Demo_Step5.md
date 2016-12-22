@@ -2,8 +2,12 @@
 
 POLCA closes the development loop by providing the necessary means to assess the performance of the resulting code, thus validating whether the right transformation steps have been taken and simplifying measurement of performance. With the [SmartDriver](https://github.com/polca-project/polca-toolbox/tree/master/SmartDriver) tool, developers can easily instrumentate the code to measure performance of the code once transformed. 
 
-    <describe how to use smartdriver (for any of the cases above)
-
+## Generic performance assessment
+### Generic x86 systems
+### Generic ARM systems
+## Specialized performance assessment
+### Cray XC40 clusters
+### Odroid XU3
 
 As has been noted earlier, the results from [SmartDriver](https://github.com/polca-project/polca-toolbox/tree/master/SmartDriver) can be directly used to improve the results of [pySDF](https://github.com/polca-project/polca-toolbox/tree/master/PySDF) and thus allow for better selection of next transformation steps
 
