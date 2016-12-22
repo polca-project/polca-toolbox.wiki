@@ -5,31 +5,37 @@ POLCA’s key strength consists in the ability to transform dataflow graphs by e
 Given the annotated code:
 
 ```
-void bodyForce(Triple *pos,Triple *vel, float dt, int n) f
-for (int i = 0; i < n; i++) f
-float Fx = 0.0f;
-float Fy = 0.0f;
-float Fz = 0.0f;
-for (int j = 0; j < n; j++) f
-float dx = pos[j].x - pos[i].x;
-float dy = pos[j].y - pos[i].y;
-float dz = pos[j].z - pos[i].z;
-float distSqr = dx*dx + dy*dy + dz*dz + SOFTENING;
-float invDist = 1.0f / sqrtf(distSqr);
-float invDist3 = invDist * invDist * invDist;
-Fx = Fx + invDist3*dx;
-Fy = Fy + invDist3*dy;
-Fz = Fz + invDist3*dz; g
-vel[i].x = vel[i].x + dt*Fx;
-vel[i].y = vel[i].y + dt*Fy;
-vel[i].z = vel[i].z + dt*Fz; g g
-void integrate(Triple *pos,Triple *vel, float dt, int n) f
-for (int i = 0 ; i < n; i++) f
-pos[i].x = pos[i].x + vel[i].x*dt;
-pos[i].y = pos[i].y + vel[i].y*dt;
-pos[i].z = pos[i].z + vel[i].z*dt; g g
-int main(const int argc, const char** argv) f
-for (int iter = 1; iter <= nIters; iter++) f
-bodyForce(pStruct,vStruct,dt,nBodies);
-integrate(pStruct,vStruct,dt,nBodies); g g
+void bodyForce(Triple *pos,Triple *vel, float dt, int n) {
+  #pragma polca func zipWith UpdV pos vel vel;
+  for (int i = 0; i < n; i++) {
+    float Fx = 0.0f;
+    float Fy = 0.0f;
+    float Fz = 0.0f;
+    
+    for (int j = 0; j < n; j++) {
+      float dx = pos[j].x - pos[i].x;
+      float dy = pos[j].y - pos[i].y;
+      float dz = pos[j].z - pos[i].z;
+      float distSqr = dx*dx + dy*dy + dz*dz + SOFTENING;
+      float invDist = 1.0f / sqrtf(distSqr);
+      float invDist3 = invDist * invDist * invDist;
+
+      Fx = Fx + invDist3*dx;
+      Fy = Fy + invDist3*dy;
+      Fz = Fz + invDist3*dz; }
+
+    vel[i].x = vel[i].x + dt*Fx;
+    vel[i].y = vel[i].y + dt*Fy;
+    vel[i].z = vel[i].z + dt*Fz; } }
+
+void integrate(Triple *pos,Triple *vel, float dt, int n) {
+  for (int i = 0 ; i < n; i++) {
+    pos[i].x = pos[i].x + vel[i].x*dt;
+    pos[i].y = pos[i].y + vel[i].y*dt;
+    pos[i].z = pos[i].z + vel[i].z*dt; } }
+
+int main(const int argc, const char** argv) {
+  for (int iter = 1; iter <= nIters; iter++) {
+    bodyForce(pStruct,vStruct,dt,nBodies);
+    integrate(pStruct,vStruct,dt,nBodies); } }
 ```
