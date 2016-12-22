@@ -35,4 +35,6 @@ MAXELER Technologies’ hardware is programmed using the MaxJ coding language. U
 
 Similar to MAXELER’s MaxJ, with [POROTO](https://github.com/cetic/poroto) POLCA has advanced a tool to generate ROCCC compliant code. POROTO and ROCCC are specifically used for <describe a typical use case>. 
 
-    <walkthrough for steps to generate ROCCC>
+From an input C code (original or initially transformed using Source2Source tool), the user should do the following steps as illustrated in the following video:
+
+[![Poroto in action image](http://www.polca-project.eu/vid/poroto-vid-img.png)](http://www.polca-project.eu/vid/poroto-in-action.mp4)
