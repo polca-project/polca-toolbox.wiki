@@ -1,8 +1,10 @@
 # Measuring and Improving Performance
 
-POLCA closes the development loop by providing the necessary means to assess the performance of the resulting code, thus validating whether the right transformation steps have been taken and simplifying measurement of performance. With the [SmartDriver](https://github.com/polca-project/polca-toolbox/tree/master/SmartDriver) tool, developers can easily instrumentate the code to measure performance of the code once transformed. 
+POLCA closes the development loop by providing the necessary means to assess the performance of the resulting code, thus validating whether the right transformation steps have been taken and simplifying measurement of performance. With the [SmartDriver](https://github.com/polca-project/polca-toolbox/tree/master/SmartDriver) tools, developers can easily instrumentate and profile or measure the performance and energy usage of the code at different stages of the transformation process. 
 
 ## Generic performance assessment
+The **polca-event-driver** provides the means to instrumentate the code so that later it can be profiled with the Extrae tool (a tested version of Extrae is found in the repository, although newer ones might work too).  It provides predefined events but can be extended by the developer to measure specific parameters of his interest.
+
 ### Generic x86 systems
 ### Generic ARM systems
 ## Specialized performance assessment
