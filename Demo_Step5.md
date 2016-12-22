@@ -40,3 +40,31 @@ interacts with the Machine Learning Module in order to select which rule to appl
 at every step during the transformation process.
 
 ![](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/ML_Diagram.png)
+
+### Learning Principles 
+
+In machine learning and statistics, classification is the problem of identifying
+the category to which a new observation belongs among a set of
+pre-defined categories.  Classification is performed on the basis of a
+training set of data containing observations for which it is known to
+which category they belong. Different approaches can be used to
+classify.  We have decided to start evaluating the adequacy of
+classification trees for our problem since it performs feature
+selection without complex data preparation.
+
+A classification tree is a simple representation for classifying examples
+according to a set of input features. The input features should have
+finite discrete domains and there is a single target variable called
+the classification feature.  Each element of the domain of
+the target variable is called a class.  In a classification tree each
+internal (non-leaf) node is labeled with an input feature and each
+leaf node is labeled with a class or a probability distribution over
+the classes. Thus, a tree can be learned by splitting the source data
+set into subsets based on the values of the input features. This process is
+recursively repeated on each derived subset. The recursion is
+completed when the subset of data in a 
+node has the same value for the target variable, or when splitting no
+longer improves the predictions. The source data typically comes in
+records of the form: 
+
+(x,Y) = ([x_1, x_2, x_3, ..., x_k], Y))
