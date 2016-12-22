@@ -68,3 +68,11 @@ longer improves the predictions. The source data typically comes in
 records of the form: 
 
 (x,Y) = ([x_1, x_2, x_3, ..., x_k], Y))
+
+The dependent variable Y, is the target variable that the
+classification tree generalizes in order to be able to classify new
+observations. The vector x is composed of the input
+features x_i used for the classification. The domain of the target variable can take values from the set of 
+the four different ultimate platforms we currently support: FPGA, GPU,
+Shared-Memory CPU (SM-CPU) and Distributed-Memory CPU (DM-CPU). 
+
