@@ -45,8 +45,8 @@ Please refer to [ClaSH Setup](http://www.clash-lang.org/#details) for a detailed
 Poroto
 ------------ 
 
-Since Poroto is written in Python, no real installation is needed provided that the a Python distribution is available on the machine. Poroto relies on some external tools that should be installed.
-For more details check installation instructions [here](https://github.com/cetic/poroto/tree/master#installation)
+Since Poroto is written in Python, no real installation is needed provided that the a Python distribution is available on the machine. Poroto uses some external tools that should be installed seperately.
+For more details, check here [Poroto related installation instructions](https://github.com/cetic/poroto/tree/master#installation)
 
 Maxeler DFE Platform and FlexAware
 ------------
