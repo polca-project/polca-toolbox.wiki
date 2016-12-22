@@ -9,6 +9,9 @@ POLCA closes the development loop by providing the necessary means to assess the
 ### Cray XC40 clusters
 ### Odroid XU3
 
+
+    GIVE SOME TITLE TO THE NEW SECTIONS
+
 As has been noted earlier, the results from [SmartDriver](https://github.com/polca-project/polca-toolbox/tree/master/SmartDriver) can be directly used to improve the results of [pySDF](https://github.com/polca-project/polca-toolbox/tree/master/PySDF) and thus allow for better selection of next transformation steps
 
     <can we already say how to use smartdriver figures for pySDF?>
