@@ -53,6 +53,4 @@ int main(const int argc, const char** argv) {
 
 We can identify the following main repetition structures:
 
-![map](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/mathtransformation.png)
-
-<img src="https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/mathtransformation.png" width="48">
+<img src="https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/mathtransformation.png" width="250">
