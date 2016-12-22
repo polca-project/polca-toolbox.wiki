@@ -192,3 +192,20 @@ learned classification tree to a file. In this way the process of building a fit
 is avoided if the file containing the training (Abstraction; Label) pairs has not
 changed.
 
+The functionality for obtaining the _**code abstraction**_ associated to a given code fragment
+has been implemented in a single file. This file calls the Pycparser API in order to
+parse the C code and obtain the abstractions. The parsing has been implemented in
+the ASTVisitor class that extends the Pycparser class c_ast.NodeVisitor.
+
+There are two methods that can be called to obtain the abstraction of a given
+code fragment:
+
+* analyzeCode(filename): This function computes the code abstraction
+of the code fragment stored in the file supplied in the string argument
+filename. The argument must be a valid path in the machine, either relative
+of absolute. This function is left for debugging purposes.
+
+* analyzeCodeFromStr(strCode): This function computes the code
+abstraction by directly parsing the code stored in the string argument. This
+is the function called by the Machine Learning methods when used to guide
+the transformation engine.
