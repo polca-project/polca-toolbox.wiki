@@ -53,4 +53,60 @@ int main(const int argc, const char** argv) {
 
 We can identify the following main repetition structures:
 
-<img src="https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/mathtransformation.png" width="250">
+<img src="https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/mathtransformation.png" width="350">
+
+The parser will transform this code into
+
+```
+bodyForce = n(pos,vel) -->
+  let
+    vel'9 = zipWith
+      (\p_4 -->
+        (\v_5 -->
+          let
+            fx = 0
+            fy = 0
+            fz = 0
+            (fx'3,fy'4,fz'5) = foldl
+              (\(f_0,f_1,f_2) -->
+                \p_3 -->
+                  let
+                    dx = x p_3 - x p_4
+                    dy = y p_3 - y p_4
+                    dz = z p_3 - z p_4
+                    distSqr = dx * dx + dy * dy + dz * dz + SOFTENING
+                    invDist = 1 / sqrt distSqr
+                    invDist3 = invDist * invDist * invDist
+                    f_0'0 = f_0 + dx * invDist3
+                    f_1'1 = f_1 + dy * invDist3
+                    f_2'2 = f_2 + dz * invDist3
+                  in
+                    (f_0'0,f_1'1,f_2'2))
+              (fx,fy,fz)
+              pos
+            v_5'6 = v_5 { x = x v_5 + dt * fx'3 }
+            v_5'7 = v_5'6 { y = y_v 5'6 + dt * fy'4 }
+            v_5'8 = v_5'7 { z = z_v 5'7 + dt * fz'5 }
+          in
+            v_5'8)
+      pos
+      vel
+  in
+    vel'9
+
+integrate = \(pos,vel) -->
+  let
+    pos'3 = zipWith
+      (\p 0 -->
+        \v 1 -->
+          let
+            p_0'0 = p_0 { x = x p_0 + x v_1 * dt }
+            p_0'1 = p_0'0 { y = y p_0'0 + y v_1 * dt }
+            p_0'2 = p_0'1 { z = z p_0'1 + z v_1 * dt }
+          in
+            p_0'2)
+      pos
+      vel
+  in
+    pos'3
+```
