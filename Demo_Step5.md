@@ -160,7 +160,7 @@ analyzers.
 
 ### Code Involved
 
-The functionality for using Reinforcement Learning
+The functionality for using _**Reinforcement Learning**_
 as a guide for the source-to-source transformation tool has been implemented in
 several files a modular fashion extending the PyBrain classes when needed.
 
@@ -179,3 +179,16 @@ iteration during the learning phase.
 learning environment as a fully observable MDP problem. It interacts
 with the previous class (i.e. S2Senv.py) by providing observations and rewards
 obtained as a result of performing actions.
+
+The functionality to **_learn final states _**for the source-to-source engine has been implemented
+in a single file. During the learning phase the program reads an input
+file with pairs (Abstraction; Label) to train the classification method calling the
+Scikit-learn API. Later during the prediction phase the classification method is
+queried to decide whether or not a given abstraction is a final state for the transformation
+engine.
+
+The program implementing the classification method also allows to dump the
+learned classification tree to a file. In this way the process of building a fitting tree
+is avoided if the file containing the training (Abstraction; Label) pairs has not
+changed.
+
