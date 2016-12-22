@@ -10,6 +10,18 @@ The POLCA project aimed at developping a new approach to jointly address the pro
 
 With the POLCA programming model and tools, programmers can experiment a practical and facilitated way to adapt their application to fit various hardware targets and get better performance at lower power consumption.
 
+POLCA supports source code transformation to target the following languages/platforms: 
+* OpenCL
+* OpenMP + MPI
+* MaxJ
+* FlexaWare
+* VHDL
+* C
+
+<img src="https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/POLCA_Lifecycle.png" alt="POLCA lifecycle" width=300px/>
+
+[comment]: # (  ![POLCA lifecycle](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/POLCA_Lifecycle.png) )
+
 ### What POLCA provides
 
 * Mathematical background enabling computationnaly efficient algorithmic transformations. more in-depth information on that could be found here:
@@ -19,11 +31,13 @@ With the POLCA programming model and tools, programmers can experiment a practic
 * A Programming model: an annotation based approach to express the mathematical nature of the computations expressed in imperative languages. Find more on that in the following documents and links
   * [Document D3.3: POLCA Programming Model – v2.0](http://www.polca-project.eu/downloads/deliverables/26-d33-programming-model-v20)
   * [ Document D3.4: POLCA Programming Manual ](http://www.polca-project.eu/downloads/deliverables/27-d34-programming-manual)
-  * [POLCA Programming model Wiki]
-* A rich set of tools, released as open source, which enables code generation, analysis, adaptation and transformation.
-* Generate code for a wide range of hardware architectures including CPUs, GPUs, FPGAs and DSPs.
-* Sample applications and documentation illustrating the usage of the programming model and the tools
+  * [POLCA Programming model wiki pages](#programming-model-insights)
 
+* A rich set of tools, released as open source, which enables code generation, analysis, adaptation and transformation. Take a look to:
+  * [Document D4.4: Final POLCA tool box and documentation ](http://www.polca-project.eu/downloads/deliverables/29-d44-final-tool-chain-and-documentation) 
+
+* Selected application examples an their evaluation results on different hardware targets/platforms. For more insights, refer to 
+  * [Document D5.5: POLCA final evaluation results](http://www.polca-project.eu/downloads/deliverables/32-d55-final-evaluation-results)
 
 
 ### Programming model insights
@@ -33,10 +47,6 @@ With the POLCA programming model and tools, programmers can experiment a practic
 
 ### [[POLCA tool box|POLCA tool box overview]]
 
-
-### supported plateforms
-
-...
 
 ## POLCA by example
 
