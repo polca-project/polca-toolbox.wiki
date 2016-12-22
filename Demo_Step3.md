@@ -7,12 +7,19 @@ Given the annotated code:
 ```
 void bodyForce(Triple *pos,Triple *vel, float dt, int n) {
   #pragma polca func zipWith UpdV pos vel vel;
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; i++) 
+    #pragma polca def UpdV;
+    #pragma polca input pos[i] vel[i];
+    #pragma polca output vel[i]; {
     float Fx = 0.0f;
     float Fy = 0.0f;
     float Fz = 0.0f;
     
-    for (int j = 0; j < n; j++) {
+    #pragma polca func foldl IncrF (Fx,Fy,Fz) pos (Fx,Fy,Fz);
+    for (int j = 0; j < n; j++) 
+      #pragma polca def IncrF;
+      #pragma polca input (Fx,Fy,Fz) pos[j];
+      #pragma polca output (Fx,Fy,Fz); {
       float dx = pos[j].x - pos[i].x;
       float dy = pos[j].y - pos[i].y;
       float dz = pos[j].z - pos[i].z;
@@ -29,7 +36,11 @@ void bodyForce(Triple *pos,Triple *vel, float dt, int n) {
     vel[i].z = vel[i].z + dt*Fz; } }
 
 void integrate(Triple *pos,Triple *vel, float dt, int n) {
-  for (int i = 0 ; i < n; i++) {
+  #pragma polca func zipWith UpdP pos vel pos;
+  for (int i = 0 ; i < n; i++) 
+    #pragma polca def UpdP;
+    #pragma polca input pos[i] vel[i];
+    #pragma polca output pos[i]; {
     pos[i].x = pos[i].x + vel[i].x*dt;
     pos[i].y = pos[i].y + vel[i].y*dt;
     pos[i].z = pos[i].z + vel[i].z*dt; } }
