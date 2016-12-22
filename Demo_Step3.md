@@ -53,14 +53,5 @@ int main(const int argc, const char** argv) {
 
 We can identify the following main repetition structures:
 
-**map f xs**
+![map](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/mathtransformation.png)
 
-![map](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/transf_map.png)
-
-**zipWith (*) xs ys**
-
-![zipWith](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/transf_zipwith.png)
-
-**foldl (*) a xs**
-
-![foldl](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/trans_foldl.png)
