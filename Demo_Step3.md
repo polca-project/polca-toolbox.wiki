@@ -142,13 +142,48 @@ nBody (pos,vel) =
 
 The main basis of the code can be formulated as
 
+```
 frc = map (calcF pos) pos
 vel' = zipWith updV frc vel
 pos' = zipWith updP vel' pos
+```
 
 which can be depicted as
 
 ![](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/math_nbody1.png)
 
-### Step 1
+This consists in 3 major steps which can be fused mathematically into
 
+```
+pos' = zipWith updP
+  (zipWith updV
+    (map (calcF pos) pos)
+    vel)
+  pos
+```
+
+![](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/math_nbody2.png)
+
+And in turn then segmented according to a workload ratio as
+
+```
+pos' = zipWith (map H |> zipWith G) xss yss
+```
+
+![](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/math_nbody3.png)
+
+which translates into a transformation of the kind
+
+```
+for (i ... < nPar ...) {
+  for (j ... < n ...) {
+    ... bodyForce ...
+  }
+  for (j ... < n ...) {
+    ... velocities ... 
+  }
+  for (j ... < n ...) {
+    ... integrate ... 
+  }
+}
+```
