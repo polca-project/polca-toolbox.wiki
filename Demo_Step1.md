@@ -37,3 +37,4 @@ The _Transformation_ button will open the window that lists the different transf
 
 ![POGADE newproyect](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/pogade05.png)
 
+To follow the reasoning on how to introduce annotations visit the [Code Examples](http://www.polca-project.eu/polcawiki1/doku.php?id=code_examples) documentation.  The code example used can be downloaded from here: [Annotated N-Body code](https://github.com/polca-project/polca-toolbox/blob/master/POGADE/example/nbody.c).
