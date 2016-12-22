@@ -26,7 +26,17 @@ As has been noted earlier, the results from [SmartDriver](https://github.com/pol
 
     <can we already say how to use smartdriver figures for pySDF?>
 
+## Machine Learning
 
 The POLCA toolbox offers even more: using the [machine learning component](https://github.com/polca-project/polca-toolbox/tree/master/Machine_learning_component), the [C-Source2Source](https://github.com/polca-project/polca-toolbox/tree/master/C_source2source) compiler can be trained to perform different transformation steps basing on the evaluation results, thus improving the adaptation process for new transformations and destination platforms.
 
-    <provide an example of how to adapt the transformation using machine learning>
+The Machine Learning Module is responsible for guiding the source-to-source
+(S2S) transformation engine. As described in greater detail below, the Machine
+Learning Module implements three submodules in order to predict about what rule
+to select next depending on the current state of the code. The three submodules are:
+the code abstraction module (CA), the reinforcement learning module (RL) and the
+classification module (CL). Based on these submodules, the transformation engine
+interacts with the Machine Learning Module in order to select which rule to apply
+at every step during the transformation process.
+
+![](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/ML_Diagram.png)
