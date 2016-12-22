@@ -14,6 +14,8 @@ $ make rules FILE=rules.c
 $ make all
 ```
 
+Further information at [the C source to source transformation tool's page](https://github.com/polca-project/polca-toolbox/tree/master/C_source2source).
+
 The machine learning module
 ------------
 
