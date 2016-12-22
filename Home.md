@@ -6,7 +6,7 @@ Here you can know more about what POLCA is and find all scientific and technical
 
 POLCA stands for _Programming Large Scale Heterogeneous Infrastructures_
 
-The POLCA project aimed at developping a new approach to jointly address the programmability concerns in embedded systems and high-performance computing. Leveraging mathematical background, POLCA defined annotations and developed a tool box to transform source code for efficient execution on various target architectures (CPUs, GPUs, FPGAs, DSPs).
+The [[POLCA project|About the EU FP7 project POLCA]] aimed at developping a new approach to jointly address the programmability concerns in embedded systems and high-performance computing. Leveraging mathematical background, POLCA defined annotations and developed a tool box to transform source code for efficient execution on various target architectures (CPUs, GPUs, FPGAs, DSPs).
 
 With the POLCA programming model and tools, programmers can experiment a practical and facilitated way to adapt their application to fit various hardware targets and get better performance at lower power consumption.
 
