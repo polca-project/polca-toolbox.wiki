@@ -67,7 +67,7 @@ node has the same value for the target variable, or when splitting no
 longer improves the predictions. The source data typically comes in
 records of the form: 
 
-(x,Y) = ([x_1, x_2, x_3, ..., x_k], Y))
+(x,Y) = ([x_1, x_2, x_3, ..., x_k], Y)
 
 The dependent variable Y, is the target variable that the
 classification tree generalizes in order to be able to classify new
@@ -76,3 +76,35 @@ features x_i used for the classification. The domain of the target variable can 
 the four different ultimate platforms we currently support: FPGA, GPU,
 Shared-Memory CPU (SM-CPU) and Distributed-Memory CPU (DM-CPU). 
 
+The classes obtained for the target variable make it possible to define the final
+states of the transformation stage of the POLCA source-to-source engine, which
+are also used to define the final states for the reinforcement learning algorithm.
+The result of the learning process is a
+state-action table 
+which eventually contains values for each combination _(s, a)_ of
+states and actions.   These values are scores for the expected profit
+to be obtained from applying action _a_ to state _s_.  This table is
+initially filled in with default values and is iteratively updated. 
+
+![](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/state-action-table.png)
+
+The process is based on a set of predetermined transformation
+sequences which are assumed to be models to learn from.  Each sequence
+_S_ is composed of a set of states _S_ = s_0, s_1, ..., s_{t-1},
+s_t, s_{t+1}, ..., s_l$ and the actions which transform one state
+into the next one. 
+
+The final state of each transformation sequence has a different reward
+value related, in our case, to the performance of the final code fragment
+corresponding to state $s_l$ in the sequence (better performance gives
+higher rewards).  The training phase consists of an iterative,
+stochastic process in which states (i.e. code abstractions) from the
+training set are randomly selected. For each  state _s_ a
+learning episode is started by selecting the action _a_ with
+the highest value in _Q_ for that _s_ and moving to a new state _s'_
+according to transition _(s,a,s')_. From state _s'_ the same
+transition process is repeated to advance in the learning episode
+until a final state is reached or a given number of episode steps is
+performed. When the episode terminates, the values in _Q_
+corresponding to the states and actions of the visited sequence are
+updated. 
