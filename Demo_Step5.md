@@ -126,3 +126,56 @@ Q : State x Action --> R
 RS : Code --> Rule
 
 RS(c) = arg max Q(SM(A(c)), AM(ru)) ; ru element of Rule
+
+Using the functions A, SM, AM and Q, the strategy of the transformation
+toolbox for selecting rules at each transformation step can be modeled with function
+RS. This function takes as input a given code fragment c
+and selects the transformation rule r associated to action AM(r) that maximizes
+the value provided by Q for the state SM(A(c)) associated to input code fragment
+c. Thus, the rule selection strategy is modeled by the function RS.
+The operator argmax in the function RS may return, by definition, the empty
+set, a singleton set or a set containing multiple elements. 
+
+As mentioned before, machine learning operates on descriptions of the problem domain
+(C code, in our case). We use code abstractions as descriptions; these should
+be rich enough to reflect the changes performed by the transformation rules at the
+AST level. For that reason, we include in the abstractions quantitative descriptions
+involving features like AST patterns, control flow, data layout, data dependencies,
+etc. The current code abstraction consists of a vector of features 
+which captures traits that are modified by the transformation rules and also reflects
+code patterns that match the syntactic/semantic restrictions of target compiler/programming
+models. At the same time, the code-to-abstraction mapping must be
+many-to-one in order to avoid conflicts and ensure that machine learning works on
+a faithful description of the initial code.
+
+These abstractions are generated through a code analysis tool that parses the
+AST to extract the features mentioned before, implementing a function
+
+A : Code --> Abstraction
+
+that maps code fragments to abstractions. The tool has been implemented in Python
+using the [pycparser](https://github.com/eliben/pycparser) module and can extract feature information either by directly
+analyzing the code or by parsing code annotations provided by the user or by third party
+analyzers.
+
+### Code Involved
+
+The functionality for using Reinforcement Learning
+as a guide for the source-to-source transformation tool has been implemented in
+several files a modular fashion extending the PyBrain classes when needed.
+
+* main.py: This files is the main interface with the s2s engine. During the
+learning phase it calls the methods of the reinforcement learning classes
+to fill in the action-value table. During the prediction phase it queries the
+action-value table in order to guide the transformation process.
+
+* S2Senv.py: This class implements functionality required to store and manipulate
+the reinforcement learning environment. Thus, it stores the current
+state, the transition matrix used during the learning phase and defines
+methods to perform actions and to reset the environment for starting a new
+iteration during the learning phase.
+
+* S2Smdp.py: This class provides the functionality to model the reinforcement
+learning environment as a fully observable MDP problem. It interacts
+with the previous class (i.e. S2Senv.py) by providing observations and rewards
+obtained as a result of performing actions.
