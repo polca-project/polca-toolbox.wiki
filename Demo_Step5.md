@@ -3,14 +3,22 @@
 POLCA closes the development loop by providing the necessary means to assess the performance of the resulting code, thus validating whether the right transformation steps have been taken and simplifying measurement of performance. With the [SmartDriver](https://github.com/polca-project/polca-toolbox/tree/master/SmartDriver) tools, developers can easily instrumentate and profile or measure the performance and energy usage of the code at different stages of the transformation process. 
 
 ## Generic performance assessment
-The **polca-event-driver** provides the means to instrumentate the code so that later it can be profiled with the Extrae tool (a tested version of Extrae is found in the repository, although newer ones might work too).  It provides predefined events but can be extended by the developer to measure specific parameters of his interest.
+The **polca-event-driver** provides the means to instrumentate the code so that later it can be profiled with the Extrae tool (a tested version of Extrae is found in the repository, although newer ones might work too).  It provides predefined events but can be extended by the developer to measure specific parameters of his interest. 
 
 ### Generic x86 systems
-### Generic ARM systems
-## Specialized performance assessment
-### Cray XC40 clusters
-### Odroid XU3
+To asses the execution time of the whole application or portions of it on x86 systems the library **libTSC** can be used to instrumentate the code.
 
+### Generic ARM systems
+**libACC** provides the same functionality but on ARM systems.
+
+## Specialized performance and energy assessment
+Energy measurements are very dependent on the particular implementation of the hardware and the interfaces provided by the manufacturers are often different.  It is not possible to provide a common generic interface.  Different applications have been develop for assessing the performance and energy usage on two of the platforms used during POLCA development.
+
+### Cray XC40 clusters
+**libEMOHH** is used to instrumentate portions of code running on Cray XC40 clusters.  The **EMOHH** application uses this library to provide information about the full running time of an application.
+
+### Odroid XU3
+**libEMOXU3** is used to instrumentate portions of code running on the Odroid XU3 board.  The **EMOXU3** application uses this library to provide information about the full running time of an application.
 
     GIVE SOME TITLE TO THE NEW SECTIONS
 
