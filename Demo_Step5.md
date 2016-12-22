@@ -180,7 +180,7 @@ learning environment as a fully observable MDP problem. It interacts
 with the previous class (i.e. S2Senv.py) by providing observations and rewards
 obtained as a result of performing actions.
 
-The functionality to **_learn final states _**for the source-to-source engine has been implemented
+The functionality to _**learn final states**_ for the source-to-source engine has been implemented
 in a single file. During the learning phase the program reads an input
 file with pairs (Abstraction; Label) to train the classification method calling the
 Scikit-learn API. Later during the prediction phase the classification method is
