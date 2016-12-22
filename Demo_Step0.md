@@ -24,3 +24,8 @@ A script is provided for installing the required dependencies of the Machine Lea
 ```
 $ ./install.sh
 ```
+
+Maxeler DFE Platform and FlexAware
+------------
+
+The following demo steps can, among others, generate MaxJ and FlexAware code, which would have to be compiled using the [Maxeler DFE Platform](https://www.maxeler.com/products/software/) and [FlexAware](http://www.flexaware.net/what/sde/), respectively. These tools are not directly part of the demo and the links are provided here only for completeness.
