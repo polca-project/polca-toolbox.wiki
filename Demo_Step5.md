@@ -91,12 +91,12 @@ initially filled in with default values and is iteratively updated.
 The process is based on a set of predetermined transformation
 sequences which are assumed to be models to learn from.  Each sequence
 _S_ is composed of a set of states _S_ = s_0, s_1, ..., s_{t-1},
-s_t, s_{t+1}, ..., s_l$ and the actions which transform one state
+s_t, s_{t+1}, ..., s_l and the actions which transform one state
 into the next one. 
 
 The final state of each transformation sequence has a different reward
 value related, in our case, to the performance of the final code fragment
-corresponding to state $s_l$ in the sequence (better performance gives
+corresponding to state _s_l_ in the sequence (better performance gives
 higher rewards).  The training phase consists of an iterative,
 stochastic process in which states (i.e. code abstractions) from the
 training set are randomly selected. For each  state _s_ a
@@ -108,3 +108,21 @@ until a final state is reached or a given number of episode steps is
 performed. When the episode terminates, the values in _Q_
 corresponding to the states and actions of the visited sequence are
 updated. 
+
+In order to use learning of state-action in our setting, we need to
+define some mappings. The abstraction of a concrete piece of code is provided by
+function A. Abstractions and transformation rules must
+be mapped to states and actions, respectively, in order to index the state-action
+table. This mapping is done through functions SM and AM-
+Based on the mapping of abstractions and rules defined, the reinforcement learning
+state-action table can also be modeled as a function Q.
+
+SM : Abstraction --> State
+
+AM : Rule --> Action
+
+Q : State x Action --> R
+
+RS : Code --> Rule
+
+RS(c) = arg max Q(SM(A(c)), AM(ru)) ; ru element of Rule
