@@ -2,6 +2,8 @@
 
 POLCA’s key strength consists in the ability to transform dataflow graphs by exploiting the mathematical nature of the application: mathematical formulas can be expressed and evaluated in different ways which impacts on the algorithm and hence the data flow. A typical example can be found in map-reduce steps, though POLCA allows for more complex transformations too. In the following we illustrate how POLCA transforms the n-Body code of this example:
 
+## Analysis
+
 Given the annotated code:
 
 ```
@@ -53,7 +55,7 @@ int main(const int argc, const char** argv) {
 
 We can identify the following main repetition structures:
 
-<img src="https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/mathtransformation.png" width="350">
+<img src="https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/mathtransformation.png" width="300">
 
 The parser will transform this code into
 
@@ -110,3 +112,43 @@ integrate = \(pos,vel) -->
   in
     pos'3
 ```
+
+This simplifies to
+
+```
+nBody (pos,vel) =
+  let
+    incrF p f q = let
+        d = q - p
+        distSqr = d ° d + SOFTENING
+        invDist = 1 / sqrt distSqr
+        invDist3 = invDist * invDist * invDist
+      in
+        f + invDist3 . d
+    calcF pos p = foldl (incrF p) (0,0,0) pos
+    updV f v = v + dt . f
+    updP v p = p + dt . v
+    timeStep (pos,vel) = let
+        frc = map (calcF pos) pos
+        vel' = zipWith updV frc vel
+        pos' = zipWith updP vel' pos
+      in
+        (pos',vel')
+  in
+    timeStep (pos,vel)
+```
+
+## Transformation
+
+The main basis of the code can be formulated as
+
+frc = map (calcF pos) pos
+vel' = zipWith updV frc vel
+pos' = zipWith updP vel' pos
+
+which can be depicted as
+
+![](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/math_nbody1.png)
+
+### Step 1
+
