@@ -13,5 +13,7 @@ h2. supported plateforms
 
 ...
 
-h1. "POLCA by example":https://github.com/polca-project/polca-toolbox/wiki/Demo-Run
+h1. POLCA by example
+
+* "Programming, Compiling and Deploying nBody Code with the POLCA toolbox":https://github.com/polca-project/polca-toolbox/wiki/Demo-Run
 
