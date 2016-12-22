@@ -9,12 +9,12 @@ The most common types of processors nowadays are definitely CPUs and GPUs: almos
 ### OpenMP
 
     $ cd C_source2source
-    $ ./run_demo_opencl.sh
+    $ ./run_demo_omp.sh
 
 ### OpenCL
 
     $ cd C_source2source
-    $ ./run_demo_omp.sh
+    $ ./run_demo_opencl.sh
 
 ## FPGAs
 
