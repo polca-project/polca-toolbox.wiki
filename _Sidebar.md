@@ -5,7 +5,7 @@
     * [POLCA user manual](http://www.polca-project.eu/polcawiki1/doku.php?id=polca_manual)    
     * [Usage examples](http://www.polca-project.eu/polcawiki1/doku.php?id=code_examples)
 
-* **POLCA tools**:
+* **[[POLCA tool box overview]]**
     * [C source to source transformation tool](https://github.com/polca-project/polca-toolbox/blob/master/C_source2source/README.md)
     * [Haskell transformation tools](https://github.com/jankuper/Polca_H2H2C/blob/master/README.md)
     * [POGADE](https://github.com/polca-project/polca-toolbox/blob/master/POGADE/README.md)
