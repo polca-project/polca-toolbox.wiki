@@ -13,5 +13,5 @@ h2. supported plateforms
 
 ...
 
-h1. POLCA by example
+h1. "POLCA by example":https://github.com/polca-project/polca-toolbox/wiki/Demo-Run
 
