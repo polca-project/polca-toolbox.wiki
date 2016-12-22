@@ -33,8 +33,18 @@ MAXELER Technologies’ hardware is programmed using the MaxJ coding language. U
 
 ### POROTO
 
-Similar to MAXELER’s MaxJ, with [POROTO](https://github.com/cetic/poroto) POLCA has advanced a tool to generate ROCCC compliant code. POROTO and ROCCC are specifically used for <describe a typical use case>. 
+Similar to MAXELER’s MaxJ, with [POROTO](https://github.com/cetic/poroto) POLCA has advanced a tool to generate ROCCC compliant code. POROTO and ROCCC are specifically used for offloading and interfacing C code to an FPGA accelerator. 
 
-From an input C code (original or initially transformed using Source2Source tool), the user should do the following steps as illustrated in the following video:
+The target hardware for POROTO is typically a PCIe enabled workstation hosting a FPGA-based accelerator board.
+
+From an input C code (original or initially transformed using Source2Source tool), and provided that some poroto specific annotations are included in the file(s) corresponding to the code that should be offloaded, the user follows the Poroto compilation process to realize (almost automatically) the following steps as illustrated in the video below:
+* The source C code of the computation to be offloaded is parsed and adapted for being fed to the underlying ROCCC tool (compiler that generates VHDL from C). This step takes into account various configurations and constraints of ROCCC. In case the tool cannot infer some characteristics of the input code, low level pragmas are used to guide the code generation.
+* Automation of ROCCC compilation process
+* VHDL code for interfaces, memories and FPGA glue is generated: interfacing is leveraging either the generic RIFFA framework IP or the vendor-specific AlphaData logic.
+* Generation of test set-ups for the FPGA design and also for the CPU design that will exploit the offloaded computation
+* Generation of ready-to-compile or simulate  VHDL project for FPGA (Target dependent, in our case: Xilinx synthesis tools)
+   * POROTO includes native support for the GHDL (VHDL simulator) which greatly facilitates the tests and accelerates the validation of the selected FPGA computation by targeting a virtual FPGA 
+* Generation of the code for CPU that interfaces with the FPGA implementation (sending the bit stream to program the FPGA, transferring the data, triggering execution of offloaded design and retrieve back the result data).
+
 
 [![Poroto in action image](http://www.polca-project.eu/vid/poroto-vid-img.png)](http://www.polca-project.eu/vid/poroto-in-action.mp4)
