@@ -25,6 +25,7 @@ POLCA supports source code transformation to target the following languages/plat
 ### What POLCA provides
 
 * Mathematical background enabling computationnaly efficient algorithmic transformations. more in-depth information on that could be found here:
+  * [Document D2.1: POLCA Mathematical approach & methodologies](http://www.polca-project.eu/downloads/deliverables/35-d21-mathematical-approach-a-methodologies): this document was initially designed as internal report but was updated to a version that is tightly linked to the other documents below and indeed very useful to better understand them
   * [Document D2.2: POLCA mathematical foundation](http://www.polca-project.eu/downloads/deliverables/23-d22-mathematical-foundation)
   * [Document D2.3: POLCA final mathematical models and methods](http://www.polca-project.eu/downloads/deliverables/24-d23-final-mathematical-models-and-methods)
   * [Presentation: The math behind POLCA](http://www.polca-project.eu/downloads/presentations/33-math-behind-polca/file)
