@@ -11,17 +11,23 @@ They operate on individual elements without side effects such as _map_, _zipWith
 
 ![map and zipWith](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/map_zipwith.png)
 
-
+The adaptation to message passing of these structures is straight forward. It is only necessary to distribute the data and perform the computation.
 
 ## Transformable Sequential Execution
 
-Their execution is in principle sequential but can be transformed to operate with certain degree of parallelism, like the _foldl_ when certain operator properties are met.
+Their execution is in principle sequential but can be transformed to operate with certain degree of parallelism, like the _foldl_ when certain operator properties are met.  The next pictures shows the graphical representation of a _foldl_ used to add all the elements of an array:
 
 ![foldl original](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/foldl01.png)
 
+A naive attempt for parallelization would be to distribute the data array into different nodes, but the execution would still be sequential, as the next node would not be able to make the computation till the accumulated result is revived from the previous node. But we can observe how the data is distributed and where the messages has to be send/received:
+
 ![foldl partitioning](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/foldl02.png)
 
+Another variation of a transformation to parallelize a _foldl_ is as follows:
+
 ![foldl partitioning and parallel](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/foldl03.png)
+
+In this variant all values within a partitioning are added independently and in parallel, then all the partial results have to be sent to the root (or any other) node that will add the partial results into the final result.
 
 
 ## Purely Sequential
