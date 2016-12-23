@@ -39,4 +39,10 @@ It is not possible to parallelize them, usually because the output data is the i
 
 ## HeatMap
 
+![first partitioning](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/partition01.png)
+
+![multiple partitioning](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/partition02.png)
+
+![introducing communication](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/partition03.png)
+
 ## N-Body
