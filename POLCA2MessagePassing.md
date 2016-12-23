@@ -39,7 +39,9 @@ It is not possible to parallelize them, usually because the output data is the i
 
 ## HeatFlow
 
-The [HeatFlow](http://www.polca-project.eu/polcawiki1/doku.php?id=code_examples) from the code examples can be parallelized as the _stencil1D_ is parallel by definition when the output and input arrays are different. In shared memory address space it is enough to treat the loop as a parallel one.
+The [HeatFlow](http://www.polca-project.eu/polcawiki1/doku.php?id=code_examples) from the code examples can be parallelized as the _stencil1D_ is parallel by definition when the output and input arrays are different. In shared memory address space it is enough to treat the loop as a parallel one. 
+
+But when parallelizing for non-shared memory address space is not direct. It is not only necessary to partition the data arrays and distribute the data, but the edges of each partitioning need the right or left neighbor that is on another node.  It is also necessary to allocate enough memory to store this data once it is received. The main iteration loop is a _itn_, which is not parallelizable, so we should look into its body. There we find another loop annotated with the _stencil1D_ directive:
 
 ```C++
 #pragma polca stencil1D G 1 heatmap heatmap_tmp
@@ -51,9 +53,7 @@ The [HeatFlow](http://www.polca-project.eu/polcawiki1/doku.php?id=code_examples)
       heatmap_tmp[i] = heatmap[i] + K * (heatmap[i-1] +  heatmap[i+1] - 2 * heatmap[i]);
     }
 ```
-But when parallelizing for non-shared memory address space is not direct. It is not only necessary to partition the data arrays and distribute the data, but the edges of each partitioning need the right or left neighbor that is on another node.  It is also necessary to allocate enough memory to store this data once it is received.
-
-After making the partitioning of the data structures as show in the next picture:
+To parallelize it basically the data has to be partitioned as shown in the next picture:
 
 ![first partitioning](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/partition01.png)
 
@@ -64,3 +64,4 @@ The communication and extra storage has to be allocated. But the question is how
 Once this information is available it is almost direct the introduction of SEND and RECEIVE MPI calls.
 
 ## N-Body
+Another interesting example is the adaptation to MPI of the [N-Body](http://www.polca-project.eu/polcawiki1/doku.php?id=code_examples#n-body) from the code examples.
