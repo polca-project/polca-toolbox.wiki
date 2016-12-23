@@ -90,3 +90,5 @@ The three functions that are called within the MAINLOOP body are annotated with 
 #pragma polca memAlloc (sizeof(Triple)) nBodies fStruct
   Triple *fStruct = (Triple*)malloc(nBodies*sizeof(Triple));
 ```
+
+    TO FINALIZE...
