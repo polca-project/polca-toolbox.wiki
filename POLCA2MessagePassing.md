@@ -65,3 +65,28 @@ Once this information is available it is almost direct the introduction of SEND 
 
 ## N-Body
 Another interesting example is the adaptation to MPI of the [N-Body](http://www.polca-project.eu/polcawiki1/doku.php?id=code_examples#n-body) from the code examples.
+
+In this case the main iteration loop it is also a non-parallelizable _itn_, so we should look into its body:
+
+```C++
+#pragma polca itn MAINLOOP zip(pStruct, vStruct) nIters zip(pStruct, vStruct)
+  for (int iter = 0; iter < nIters; iter++)
+#pragma polca def MAINLOOP
+#pragma polca inout zip(pStruct, vStruct)
+    {
+      bodyForce(pStruct, fStruct, nBodies); // compute interbody forces
+      velocities(fStruct, vStruct, dt, nBodies); // update velocities
+      integrate(pStruct, vStruct, dt, nBodies);  // integrate for dt
+    }
+```
+
+The three functions that are called within the MAINLOOP body are annotated with _map_ (bodyForce) and _zipWith_ (velocities and integrate), and they size of their input and output arrays contain the same number of elements.  This information is obtained from the memory behavior annotations:
+
+```C++
+#pragma polca memAlloc (sizeof(Triple)) nBodies pStruct
+  Triple *pStruct = (Triple*)malloc(nBodies*sizeof(Triple));
+#pragma polca memAlloc (sizeof(Triple)) nBodies vStruct
+  Triple *vStruct = (Triple*)malloc(nBodies*sizeof(Triple));
+#pragma polca memAlloc (sizeof(Triple)) nBodies fStruct
+  Triple *fStruct = (Triple*)malloc(nBodies*sizeof(Triple));
+```
