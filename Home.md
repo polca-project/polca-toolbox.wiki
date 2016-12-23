@@ -35,7 +35,8 @@ POLCA supports source code transformation to target the following languages/plat
   * [POLCA Programming model wiki pages](#programming-model-insights)
 
 * A rich set of tools, released as open source, which enables code generation, analysis, adaptation and transformation. Take a look to:
-  * [Document D4.4: Final POLCA tool box and documentation ](http://www.polca-project.eu/downloads/deliverables/29-d44-final-tool-chain-and-documentation) 
+  * [Document D4.3: Final set of tools](http://www.polca-project.eu/downloads/deliverables/34-d43-final-set-of-tools) with brief overview on the delivered tools
+  * [Document D4.4: Final POLCA tool box and documentation ](http://www.polca-project.eu/downloads/deliverables/29-d44-final-tool-chain-and-documentation) : a more in-depth description and documentation of the tools 
 
 * Selected application examples an their evaluation results on different hardware targets/platforms. For more insights, refer to 
   * [Document D5.5: POLCA final evaluation results](http://www.polca-project.eu/downloads/deliverables/32-d55-final-evaluation-results)
