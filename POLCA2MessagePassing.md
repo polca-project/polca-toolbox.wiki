@@ -37,12 +37,30 @@ It is not possible to parallelize them, usually because the output data is the i
 
 # Examples
 
-## HeatMap
+## HeatFlow
+
+The [HeatFlow](http://www.polca-project.eu/polcawiki1/doku.php?id=code_examples) from the code examples can be parallelized as the _stencil1D_ is parallel by definition when the output and input arrays are different. In shared memory address space it is enough to treat the loop as a parallel one.
+
+```C++
+#pragma polca stencil1D G 1 heatmap heatmap_tmp
+  for(i=1; i<n_elem-1; i++)
+    {
+#pragma polca def G
+#pragma polca input heatmap[i-1] heatmap[i] heatmap[i+1]
+#pragma polca output heatmap_tmp[i]
+      heatmap_tmp[i] = heatmap[i] + K * (heatmap[i-1] +  heatmap[i+1] - 2 * heatmap[i]);
+    }
+```
+But when parallelizing for non-shared memory address space is not direct. It is not only necessary to partition the data arrays and distribute the data, but the edges of each partitioning need the right or left neighbor that is on another node.  It is also necessary to allocate enough memory to store this data once it is received.
+
+After making the partitioning of the data structures as show in the next picture:
 
 ![first partitioning](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/partition01.png)
 
-![multiple partitioning](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/partition02.png)
+The communication and extra storage has to be allocated. But the question is how to know how much information has to be exchanged. In this case POLCA semantics contain this information in one of the parameters of the _Stencil1D_ annotation, the window at each size.  The window is the amount of elements that has to be exchanged to and from the  neighbor nodes, and the amount of extra elements that have to be stored in the array size, that is the _halo_:
 
 ![introducing communication](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/partition03.png)
+
+Once this information is available it is almost direct the introduction of SEND and RECEIVE MPI calls.
 
 ## N-Body
