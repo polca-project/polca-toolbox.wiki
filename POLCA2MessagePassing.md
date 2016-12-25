@@ -126,7 +126,7 @@ void integrate(Triple *pos, Triple *vel, float dt, int n)
 }
 ```
 
-The third and last function that composes the body of the main iteration loop is _bodyForce_.
+The third and last function that composes the body of the main iteration loop is _bodyForce_. This function is a more complex as it is a double nested loop.  The outer loop, is a _map_  that uses as an operator a HOF, which is a _foldl_.  This operator needs the data of all the elements of the array _pos_ (position of the bodies) to calculate the force under which a particular body is.  In summary this implies that the _frc_ (forces) array can be partitioned and distributed among different processes, but the whole array of positions have to be available.
 
 ```C++
 #pragma polca map CALCFORCE pos frc
