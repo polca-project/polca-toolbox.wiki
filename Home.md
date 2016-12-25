@@ -12,7 +12,7 @@ With the POLCA programming model and tools, programmers can experiment a practic
 
 POLCA supports source code transformation to target the following languages/platforms: 
 * OpenCL
-* OpenMP + MPI
+* OpenMP + [MPI](https://github.com/polca-project/polca-toolbox/wiki/POLCA2MessagePassing)
 * MaxJ
 * FlexaWare
 * VHDL
