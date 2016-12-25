@@ -162,5 +162,5 @@ void bodyForce(Triple *pos, Triple *frc, int n)
 }
 ```
 
-After the analysis of the three functions that compose the main loop, thanks to the information carried by the POLCA annotations, it can be concluded that the arrays _vStruct_ and _fStruct_ can be partitioned and distributed about the system. On the contrary a whole and updated copy of _pStruct_ has to be kept in each cluster.
+After the analysis of the three functions that compose the main loop, thanks to the information carried by the POLCA annotations, it can be concluded that the arrays _vStruct_ and _fStruct_ can be partitioned and distributed about the system. On the contrary a whole and updated copy of _pStruct_ has to be kept in each cluster, for reading, while a portion of each is updated in each cluster. That implies that after the update of _pStruct_ by all clusters, each cluster has to send its updated segment of the array to all the clusters and receive all the other segments from the corresponding clusters. In MPI this is easily implemented by the function _MPI_Allgather()_.
 
