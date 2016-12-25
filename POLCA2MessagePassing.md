@@ -127,3 +127,37 @@ void integrate(Triple *pos, Triple *vel, float dt, int n)
 ```
 
 The third and last function that composes the body of the main iteration loop is _bodyForce_.
+
+```C++
+#pragma polca map CALCFORCE pos frc
+void bodyForce(Triple *pos, Triple *frc, int n)
+{
+  for (int i = 0; i < n; i++)
+#pragma polca def CALCFORCE
+#pragma polca input pos
+#pragma polca output frc[i]
+    {
+      frc[i].x = 0.0f;
+      frc[i].y = 0.0f;
+      frc[i].z = 0.0f;
+ 
+#pragma polca foldl ADDFORCE zip(frc[i], pos[i]) pos zip(frc[i], pos[i])
+      for (int j = 0; j < n; j++)
+#pragma polca def ADDFORCE
+#pragma polca input pos[j]
+#pragma polca inout zip(frc[i], pos[i])
+	{
+	  float dx = pos[j].x - pos[i].x;
+	  float dy = pos[j].y - pos[i].y;
+	  float dz = pos[j].z - pos[i].z;
+	  float distSqr = dx*dx + dy*dy + dz*dz + SOFTENING;
+	  float invDist = 1.0f / sqrtf(distSqr);
+	  float invDist3 = invDist * invDist * invDist;
+ 
+	  frc[i].x += dx * invDist3;
+	  frc[i].y += dy * invDist3;
+	  frc[i].z += dz * invDist3;
+        }
+    }
+}
+```
