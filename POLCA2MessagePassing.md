@@ -91,4 +91,39 @@ The three functions that are called within the MAINLOOP body are annotated with 
   Triple *fStruct = (Triple*)malloc(nBodies*sizeof(Triple));
 ```
 
-    TO FINALIZE...
+Next, we have a look at _velocities_.  From the annotations it can be observed that the operator used in the _zipWith_, fully parallel structure, is only accessing at individual elements of the array that are in the same position (index is _i_ for all the arrays).  The information from the HOF structure together with the operator behavior we can conclude that for parallelizing this function would be enough to partition and distribute the arrays without any offset (index for all arrays is the same) and without the need of communication.
+
+```C++
+#pragma polca ZipWith UPDV frc vel vel
+void velocities(Triple *frc, Triple *vel, float dt, int n)
+{
+  for (int i = 0; i < n; i++)
+#pragma polca def UPDV
+#pragma polca input vel[i] frc[i]
+#pragma polca output vel[i]
+    {
+      vel[i].x += dt*frc[i].x;
+      vel[i].y += dt*frc[i].y;
+      vel[i].z += dt*frc[i].z;
+    }
+}
+```
+
+As with _velocities_, integrate has the same behavior from the point of view of the structure used and the properties of the operator, so the conclusions are the same.  This function can be parallelized just by partitioning and distributing the arrays without the need of introducing array offsets or communication.
+```C++
+#pragma polca zipWith UPDP pos vel pos
+void integrate(Triple *pos, Triple *vel, float dt, int n)
+{
+  for (int i = 0 ; i < n; i++)
+#pragma polca def UPDP
+#pragma polca input pos[i] vel[i]
+#pragma polca output pos[i]
+    {
+      pos[i].x += vel[i].x*dt;
+      pos[i].y += vel[i].y*dt;
+      pos[i].z += vel[i].z*dt;
+    }
+}
+```
+
+The third and last function that composes the body of the main iteration loop is _bodyForce_.
