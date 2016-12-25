@@ -161,3 +161,6 @@ void bodyForce(Triple *pos, Triple *frc, int n)
     }
 }
 ```
+
+After the analysis of the three functions that compose the main loop, thanks to the information carried by the POLCA annotations, it can be concluded that the arrays _vStruct_ and _fStruct_ can be partitioned and distributed about the system. On the contrary a whole and updated copy of _pStruct_ has to be kept in each cluster.
+
