@@ -18,9 +18,7 @@ POLCA supports source code transformation to target the following languages/plat
 * VHDL
 * C
 
-<img src="https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/POLCA_Lifecycle.png" alt="POLCA lifecycle" width=300px/>
-
-[comment]: # (  ![POLCA lifecycle](https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/POLCA_Lifecycle.png) )
+<img src="https://github.com/polca-project/polca-toolbox/blob/master/__misc__/img/POLCA_Lifecycle.png" alt="POLCA lifecycle" width=600px/>
 
 ### What POLCA provides
 
